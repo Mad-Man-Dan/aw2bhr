@@ -5125,6 +5125,18 @@ across later `strb`/`strh`. Reaching the same object through a pointer
 off the assembly: a global loaded once and kept live across stores wants `const`
 on the declaration; one reloaded at each use does not.
 
+**A pointer variable that lives in ROM should be read as `const`, because that
+lets the compiler move its load out of a loop.** When the loop also writes
+through other pointers, a load from a plain global stays inside the loop. A
+`const` one is loaded once, after the loop's first test, into a compiler
+temporary. Signs of this in the assembly are a pointer saved to the stack just
+after the branch that skips the loop, and stack slots in an order that no local
+variable declaration order can produce. Remove any locals that hold the pointer
+or table addresses and write ordinary `for` loops first. If the shared header
+declares the global without `const`, a cast at the point of use is enough:
+`(*(struct Map *const *)&gFoo)->width`. `sub_08037A78` is the example: this
+form matched where hand-placed locals left two stack slots swapped.
+
 **A `volatile` shift COUNT is loaded before the shifted constant; a plain one
 after it.** One instruction's position, no size change, and it is the whole
 difference between `sub_0808AD24` matching and not:
