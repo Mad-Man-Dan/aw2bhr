@@ -12790,6 +12790,15 @@
   "size": 88
  },
  {
+  "file": "src/decomp/c_08037A78.c",
+  "obj": "src/decomp/c_08037A78.o",
+  "addr_hex": "0x08037A78",
+  "functions": [
+   "sub_08037A78"
+  ],
+  "size": 268
+ },
+ {
   "file": "src/decomp/c_08037B84.c",
   "obj": "src/decomp/c_08037B84.o",
   "addr_hex": "0x08037B84",
